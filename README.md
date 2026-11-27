@@ -15,7 +15,22 @@ The light only shows what the other person *can't* see. Just sitting at the comp
 
 ## How it works
 
-The board doesn't make any decisions. The computer works out the color and sends one letter over USB serial, about once a second:
+The board doesn't make any decisions. You set the color from a web page on your phone, or a computer sets it over USB. Both work at the same time.
+
+### From your phone (no computer needed)
+
+1. Plug the light into any USB power. On first power-up the green light breathes softly: that means it is waiting for Wi-Fi.
+2. On your phone, join the Wi-Fi network **TrafficLight-XXXX**. The setup page should pop up; if not, open `http://192.168.4.1`.
+3. Tap your home network (2.4 GHz only) and type its password. The page shows the light's new address.
+4. Switch your phone back to your home Wi-Fi and open **http://trafficlight.local** (or the IP address it showed). Bookmark it.
+
+Tap red, yellow or green. A color set from the page stays on until you change it, or for 30 min / 1 h / 2 h if you pick a timer. There is also blinking yellow, off, and a brightness slider.
+
+To move it to another network, tap **Wi-Fi settings** on the page, or hold the board's **BOOT** button for 3 seconds. If your router is down when the light powers up, it opens the setup hotspot and keeps retrying your saved network once a minute; when the router is back, the hotspot closes by itself.
+
+### From a computer over USB
+
+For automation (turn red when the microphone is on, and so on), a script sends one letter over USB serial, about once a second:
 
 | Letter | Effect |
 |---|---|
@@ -25,8 +40,10 @@ The board doesn't make any decisions. The computer works out the color and sends
 | `G` | green |
 | `O` | off |
 | `?` | board replies `traffic-light` (to find the right serial port) |
+| `I` | board prints its IP address |
+| `W` | forget Wi-Fi and reopen the setup hotspot |
 
-If nothing arrives for 15 seconds, the light turns itself off. That way it never gets stuck on an old color when the laptop sleeps or the cable comes out.
+If nothing arrives for 15 seconds, a color set over USB turns itself off. That way it never gets stuck on an old color when the laptop sleeps or the cable comes out. While a computer is sending letters, it wins; the web page shows "controlled over USB".
 
 Because all the rules live on the computer, you can change them without reflashing.
 
@@ -67,14 +84,14 @@ The strip sits in a channel on the inside of the back cover, so the LEDs line up
 
 ## Firmware
 
-[`firmware/traffic_light_fw/traffic_light_fw.ino`](firmware/traffic_light_fw/traffic_light_fw.ino). Needs the Adafruit NeoPixel library.
+[`firmware/traffic_light_fw/traffic_light_fw.ino`](firmware/traffic_light_fw/traffic_light_fw.ino). Needs the Adafruit NeoPixel library; Wi-Fi, the web server and the setup hotspot come with the ESP32 Arduino core.
 
 ```bash
 arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 firmware/traffic_light_fw
 arduino-cli upload  --fqbn esp32:esp32:XIAO_ESP32C3 -p <port> firmware/traffic_light_fw
 ```
 
-On power-up it flashes green, yellow, red once, so you can check the LEDs line up.
+On power-up it flashes green, yellow, red once, so you can check the LEDs line up. Wi-Fi settings are saved on the board unencrypted; hold BOOT for 3 seconds to wipe them before giving the light away.
 
 ## 3D model
 
