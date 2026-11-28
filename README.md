@@ -26,7 +26,7 @@ The board doesn't make any decisions. You set the color from a web page on your 
 
 Tap red, yellow or green. A color set from the page stays on until you change it, or for 30 min / 1 h / 2 h if you pick a timer. There is also blinking yellow, off, and a brightness slider.
 
-To move it to another network, tap **Wi-Fi settings** on the page, or hold the board's **BOOT** button for 3 seconds. If your router is down when the light powers up, it opens the setup hotspot and keeps retrying your saved network once a minute; when the router is back, the hotspot closes by itself.
+To move it to another network, tap **Wi-Fi settings** on the page, or hold the board's **BOOT** button for 3 seconds. If you skip Wi-Fi setup and a computer is driving the light over USB, the hotspot closes after 10 minutes so it doesn't broadcast forever; send `W` over serial or hold BOOT for 3 seconds to reopen it. If your router is down when the light powers up, it opens the setup hotspot and keeps retrying your saved network once a minute; when the router is back, the hotspot closes by itself.
 
 ### From a computer over USB
 
